@@ -1,0 +1,635 @@
+{
+  "info": {
+    "_postman_id": "0c5ae903-6fb8-4ed9-8705-0e5eb7b1880a",
+    "name": "Biblioteca API - SOAP",
+    "description": "StartFragmentPruebas de servicio SOAPEndFragment",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "52507476"
+  },
+  "item": [
+    {
+      "name": "SOAP - Listar libros",
+      "request": {
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "password",
+              "value": "12345",
+              "type": "string"
+            },
+            {
+              "key": "username",
+              "value": "admin",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "text/xml; charset=utf-8",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\r\n<soap:Envelope xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\"\r\n               xmlns:bib=\"biblioteca.soap.services\">\r\n    <soap:Body>\r\n        <bib:listar_libros/>\r\n    </soap:Body>\r\n</soap:Envelope>",
+          "options": {
+            "raw": {
+              "language": "xml"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://127.0.0.1:8000/soap/",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "8000",
+          "path": [
+            "soap",
+            ""
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Login y Obtener Tokens JWT",
+      "request": {
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "username",
+              "value": "admin",
+              "type": "string"
+            },
+            {
+              "key": "password",
+              "value": "12345",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"username\": \"admin2\",\r\n    \"password\": \"123\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://127.0.0.1:8000/api/auth/jwt/login/",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "8000",
+          "path": [
+            "api",
+            "auth",
+            "jwt",
+            "login",
+            ""
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Acceder a la API con el Token",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoicmVmcmVzaCIsImV4cCI6MTc3MjU1MTg5MSwiaWF0IjoxNzcxOTQ3MDkxLCJqdGkiOiJiNjViMjdjYmE0MzI0NzU5YTM2OGRlZjBmNDAzZDQ1MSIsInVzZXJfaWQiOiIxIiwidXNlcm5hbWUiOiJhZG1pbjIiLCJlbWFpbCI6IiIsImlzX3N0YWZmIjp0cnVlLCJmdWxsX25hbWUiOiIgIn0.eVjCfi3QZjfNvXE4MtVVpRAsFR5DbQzfaQMj_9T52ww",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "http://127.0.0.1:8000/api/libros/",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "8000",
+          "path": [
+            "api",
+            "libros",
+            ""
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Refrescar el Access Token",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"refresh\": \"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoicmVmcmVzaCIsImV4cCI6MTc3MjUxNTA2MSwiaWF0IjoxNzcxOTEwMjYxLCJqdGkiOiI2Y2Y1NTY3NThiMDE0ZDEwODFkNDhkMDYzMGZmMjliMyIsInVzZXJfaWQiOiIxIn0.msV7zbPgdkQi8tYoZylLK5045CmDnGyDTQ39DsAbrVs\"\r\n\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://127.0.0.1:8000/api/token/refresh/",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "8000",
+          "path": [
+            "api",
+            "token",
+            "refresh",
+            ""
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Verificar si un Token es Válido",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"token\": \"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzcxOTE0MTkzLCJpYXQiOjE3NzE5MTA1OTMsImp0aSI6ImRjMTE5ODMzNzczMDRiMjdiMDViMGI2MmU0NzMxYmYzIiwidXNlcl9pZCI6IjEifQ.MEn4llpa0SA7zD_GF-f_uNeo6gU_TnY2FJDIMHe-uKo\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://127.0.0.1:8000/api/token/verify/",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "8000",
+          "path": [
+            "api",
+            "token",
+            "verify",
+            ""
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Crear un Libro (Requiere Autenticación)",
+      "request": {
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "username",
+              "value": "admin2",
+              "type": "string"
+            },
+            {
+              "key": "password",
+              "value": "123",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer \"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzcxOTE0MTkzLCJpYXQiOjE3NzE5MTA1OTMsImp0aSI6ImRjMTE5ODMzNzczMDRiMjdiMDViMGI2MmU0NzMxYmYzIiwidXNlcl9pZCI6IjEifQ.MEn4llpa0SA7zD_GF-f_uNeo6gU_TnY2FJDIMHe-uKo\",",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"titulo\": \"El Principito\",\r\n  \"isbn\": \"9781234567897\",\r\n  \"autor\": 1,\r\n  \"categoria\": 1,\r\n  \"editorial\": \"Editorial Planeta\",\r\n  \"fecha_publicacion\": \"1943-04-06\",\r\n  \"paginas\": 96,\r\n  \"idioma\": \"Español\",\r\n  \"descripcion\": \"Una historia filosófica sobre la amistad, el amor y la pérdida.\",\r\n  \"stock\": 15,\r\n  \"precio\": \"250.00\",\r\n  \"valoracion\": \"4.80\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://127.0.0.1:8000/api/libros/",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "8000",
+          "path": [
+            "api",
+            "libros",
+            ""
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Obtener Token (Login)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"username\": \"admin2\",\r\n  \"password\": \"123\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://127.0.0.1:8000/api/auth/jwt/login/",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "8000",
+          "path": [
+            "api",
+            "auth",
+            "jwt",
+            "login",
+            ""
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Usar Token para Acceder a API",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzcyOTIzNTg3LCJpYXQiOjE3NzI5MTk5ODcsImp0aSI6IjRhOTFjZWY2OGE5ZDRhYTViZjU3MWIzNzdkMTY5MGYwIiwidXNlcl9pZCI6IjEifQ.B6-yQbiQw7dTbd-itiRnBixGwTBeWiuKD1eo8E-MDjo",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://127.0.0.1:8000/api/libros/",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "8000",
+          "path": [
+            "api",
+            "libros",
+            ""
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Refrescar Token",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"refresh\": \"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoicmVmcmVzaCIsImV4cCI6MTc3MzUyNDc4NywiaWF0IjoxNzcyOTE5OTg3LCJqdGkiOiJkYWNlZDJhYzc1NjM0NGRjODM3YjYxNWYwNjJmMzAyYiIsInVzZXJfaWQiOiIxIn0.AoIZOCZk8q47jDeS6I5no1KtvtAx_FoxMFR1_NZTDt0\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://127.0.0.1:8000/api/token/refresh/",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "8000",
+          "path": [
+            "api",
+            "token",
+            "refresh",
+            ""
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "New Request",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzcyOTU1MDgzLCJpYXQiOjE3NzI5NTE0ODMsImp0aSI6IjQ4NTNkYjIzY2JkMjRjN2Q5YjQ3OTNiMzAwMjU1MDVkIiwidXNlcl9pZCI6IjEifQ.vrDyq1UbuR8HUZT_JT1VIXvNp0nttyWxCe3Iu2wh6xc",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzcyOTU1MDgzLCJpYXQiOjE3NzI5NTE0ODMsImp0aSI6IjQ4NTNkYjIzY2JkMjRjN2Q5YjQ3OTNiMzAwMjU1MDVkIiwidXNlcl9pZCI6IjEifQ.vrDyq1UbuR8HUZT_JT1VIXvNp0nttyWxCe3Iu2wh6xc",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "http://127.0.0.1:8000/api/libros/",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "8000",
+          "path": [
+            "api",
+            "libros",
+            ""
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Crear un nuevo libro",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzcyOTU1MDgzLCJpYXQiOjE3NzI5NTE0ODMsImp0aSI6IjQ4NTNkYjIzY2JkMjRjN2Q5YjQ3OTNiMzAwMjU1MDVkIiwidXNlcl9pZCI6IjEifQ.vrDyq1UbuR8HUZT_JT1VIXvNp0nttyWxCe3Iu2wh6xc",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"titulo\": \"Cien Años de Soledad\",\r\n  \"isbn\": \"9780307147287\", \r\n  \"fecha_publicacion\": \"1967-05-30\",\r\n  \"stock\": 3,\r\n  \"categoria\": 1,\r\n  \"autor\": 1,\r\n  \"precio\": 299.50\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://127.0.0.1:8000/api/libros/",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "8000",
+          "path": [
+            "api",
+            "libros",
+            ""
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "New Request",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzcyOTU1MDgzLCJpYXQiOjE3NzI5NTE0ODMsImp0aSI6IjQ4NTNkYjIzY2JkMjRjN2Q5YjQ3OTNiMzAwMjU1MDVkIiwidXNlcl9pZCI6IjEifQ.vrDyq1UbuR8HUZT_JT1VIXvNp0nttyWxCe3Iu2wh6xc",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzcyOTU1MDgzLCJpYXQiOjE3NzI5NTE0ODMsImp0aSI6IjQ4NTNkYjIzY2JkMjRjN2Q5YjQ3OTNiMzAwMjU1MDVkIiwidXNlcl9pZCI6IjEifQ.vrDyq1UbuR8HUZT_JT1VIXvNp0nttyWxCe3Iu2wh6xc",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"titulo\": \"Don Quijote de la Mancha (Edición Actualizada)\",\r\n  \"stock\": 10,\r\n  \"isbn\": \"9788437604947\",\r\n  \"autor\": 1,\r\n  \"precio\": 299.50\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://127.0.0.1:8000/api/libros/1/",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "8000",
+          "path": [
+            "api",
+            "libros",
+            "1",
+            ""
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Eliminar un libro",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "http://127.0.0.1:8000/api/libros/5/",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "8000",
+          "path": [
+            "api",
+            "libros",
+            "5",
+            ""
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "SOAP - Obtener libro",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "text/xml; charset=utf-8",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\r\n<soap:Envelope xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\"\r\n               xmlns:bib=\"biblioteca.soap.services\">\r\n    <soap:Body>\r\n        <bib:obtener_libro>\r\n            <bib:libro_id>1</bib:libro_id>\r\n        </bib:obtener_libro>\r\n    </soap:Body>\r\n</soap:Envelope>",
+          "options": {
+            "raw": {
+              "language": "xml"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://127.0.0.1:8000/soap/",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "8000",
+          "path": [
+            "soap",
+            ""
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "SOAP - Crear préstamo",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "text/xml",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\r\n<soap:Envelope xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\"\r\n               xmlns:bib=\"biblioteca.soap.services\">\r\n    <soap:Body>\r\n        <bib:crear_prestamo>\r\n            <bib:libro_id>2</bib:libro_id>\r\n            <bib:usuario_id>1</bib:usuario_id>\r\n            <bib:dias_prestamo>14</bib:dias_prestamo>\r\n        </bib:crear_prestamo>\r\n    </soap:Body>\r\n</soap:Envelope>",
+          "options": {
+            "raw": {
+              "language": "xml"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://127.0.0.1:8000/soap/?",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "8000",
+          "path": [
+            "soap",
+            ""
+          ],
+          "query": [
+            {
+              "key": "",
+              "value": null,
+              "type": "text"
+            }
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}
